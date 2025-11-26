@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إضافة موظف جديد</title>
+<style>
+body { font-family:'Cairo',sans-serif; background:#111; color:#fff; margin:0; }
+header { display:flex; justify-content:space-between; align-items:center; padding:15px; background:#222; }
+header h1 { color:gold; margin:0; }
+header button { padding:6px 10px; border:none; border-radius:5px; cursor:pointer; background:gold; color:#111; font-weight:bold; }
+.container { max-width:400px; margin:30px auto; display:flex; flex-direction:column; gap:15px; }
+input { padding:10px; border-radius:6px; border:none; background:#222; color:#fff; width:100%; }
+button { padding:12px; border:none; border-radius:6px; cursor:pointer; background:gold; color:#111; font-weight:bold; font-size:1rem; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>إضافة موظف جديد</h1>
+    <button onclick="goBack()">عودة</button>
+</header>
+
+<div class="container">
+    <input type="text" id="name" placeholder="اسم الموظف">
+    <input type="text" id="username" placeholder="اسم المستخدم">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <button onclick="addEmployee()">إضافة الموظف</button>
+</div>
+
+<script src="localStorage_data.js"></script>
+<script>
+if(localStorage.getItem("loggedAdmin") !== "yes") {
+    alert("⚠ تأكد أنك مدير!");
+    window.location.assign("admin-login.html");
+}
+
+function goBack() {
+    window.location.assign("admin-dashboard.html");
+}
+
+function addEmployee() {
+    const name = document.getElementById("name").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if(!name || !username || !password){
+        alert("❌ يرجى ملء جميع الحقول");
+        return;
+    }
+
+    let employees = getEmployees();
+
+    // التحقق من اسم المستخدم موجود مسبقاً
+    if(employees.find(e => e.username === username)){
+        alert("❌ اسم المستخدم موجود مسبقاً");
+        return;
+    }
+
+    employees.push({name, username, password});
+    saveEmployees(employees);
+
+    alert("✅ تم إضافة الموظف بنجاح");
+    document.getElementById("name").value="";
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+}
+</script>
+
+</body>
+</html>

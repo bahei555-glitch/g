@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متابعة كل المبيعات</title>
+<style>
+body { font-family:'Cairo',sans-serif; background:#111; color:#fff; margin:0; }
+header { display:flex; justify-content:space-between; align-items:center; padding:15px; background:#222; }
+header h1 { color:gold; margin:0; }
+header button { padding:6px 10px; border:none; border-radius:5px; cursor:pointer; background:gold; color:#111; font-weight:bold; }
+.container { max-width:1000px; margin:20px auto; padding:15px; }
+.filter { display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap; }
+.filter input[type="date"], .filter button { padding:10px; border-radius:6px; border:none; font-size:1rem; }
+.filter button { background:gold; color:#111; font-weight:bold; cursor:pointer; }
+table { width:100%; border-collapse:collapse; background:#222; border-radius:10px; overflow:hidden; display:block; }
+thead th { padding:10px; color:gold; text-align:center; }
+tbody td { padding:8px; text-align:center; border-bottom:1px solid #333; }
+tbody tr:hover { background: rgba(255,215,0,0.15); }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>متابعة كل المبيعات</h1>
+    <button onclick="logout()">تسجيل الخروج</button>
+</header>
+
+<div class="container">
+    <div class="filter">
+        <input type="date" id="fromDate">
+        <input type="date" id="toDate">
+        <button onclick="filterSales()">عرض</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>الموظف</th>
+                <th>نوع الدفع</th>
+                <th>المبلغ</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+            </tr>
+        </thead>
+        <tbody id="salesTable"></tbody>
+    </table>
+</div>
+
+<script src="localStorage_data.js"></script>
+<script>
+if(localStorage.getItem("loggedAdmin") !== "yes") {
+    alert("⚠ تأكد أنك مدير!");
+    window.location.assign("admin-login.html");
+}
+
+const allSales = getSales();
+
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('fromDate').value = today;
+document.getElementById('toDate').value = today;
+
+function displayTable(filteredSales){
+    const tbody = document.getElementById('salesTable');
+    tbody.innerHTML="";
+    filteredSales.forEach((s,i)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${i+1}</td>
+            <td>${s.employee}</td>
+            <td>${s.type==='network'?'شبكة':'كاش'}</td>
+            <td>${s.amount}</td>
+            <td>${s.date}</td>
+            <td>${s.time || '--'}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function filterSales(){
+    const from = document.getElementById('fromDate').value;
+    const to = document.getElementById('toDate').value;
+    const filtered = allSales.filter(s=>s.date>=from && s.date<=to);
+    displayTable(filtered);
+}
+
+filterSales();
+
+function logout(){
+    logoutAdmin();
+    window.location.assign("admin-login.html");
+}
+</script>
+
+</body>
+</html>

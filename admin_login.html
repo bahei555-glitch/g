@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل دخول المدير</title>
+<style>
+/* تصميم مشابه للموظف */
+body { font-family:'Cairo',sans-serif; background:#111; color:#fff; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+.login-box { background:#1a1a1a; padding:30px 25px; border-radius:15px; box-shadow:0 0 25px rgba(255,215,0,0.3); width:350px; max-width:90%; text-align:center; transition:0.3s; }
+h2 { color:gold; margin-bottom:20px; text-shadow:0 0 10px gold; }
+.input-group { position:relative; margin:12px 0; }
+.input-group input { width:100%; padding:12px 40px 12px 12px; border:none; border-radius:8px; background:#222; color:#fff; }
+.input-group span { position:absolute; right:10px; top:50%; transform:translateY(-50%); color:#ffd700; }
+button { width:100%; padding:12px; margin-top:15px; background:gold; color:#111; border:none; border-radius:8px; cursor:pointer; }
+button:hover { box-shadow:0 0 15px gold; }
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>تسجيل دخول المدير</h2>
+    <div class="input-group">
+        <input type="text" id="username" placeholder="اسم المستخدم">
+        <span>👤</span>
+    </div>
+    <div class="input-group">
+        <input type="password" id="password" placeholder="كلمة المرور">
+        <span>🔒</span>
+    </div>
+    <button onclick="login()">دخول</button>
+</div>
+
+<script src="localStorage_data.js"></script>
+<script>
+function login(){
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    if(!username || !password){ alert("يرجى إدخال اسم المستخدم وكلمة المرور"); return; }
+
+    if(loginAdmin(username, password)){
+        window.location.href = "admin-dashboard.html";
+    } else {
+        alert("اسم المستخدم أو كلمة المرور خاطئ");
+    }
+}
+</script>
+
+</body>
+</html>

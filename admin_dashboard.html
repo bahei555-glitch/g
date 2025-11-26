@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المدير</title>
+</head>
+<body>
+
+<h1>مرحبا بالمدير</h1>
+<button onclick="window.location.href='admin-add-employee.html'">إضافة موظف</button>
+<button onclick="window.location.href='all-sales.html'">متابعة المبيعات</button>
+<button onclick="logout()">تسجيل خروج</button>
+
+<script src="localStorage_data.js"></script>
+<script>
+// التأكد من تسجيل الدخول للمدير
+checkAdminLogin();
+
+function logout(){
+    localStorage.removeItem("loggedAdmin");
+    window.location.href = "admin-login.html";
+}
+</script>
+
+</body>
+</html>
